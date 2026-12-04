@@ -158,11 +158,18 @@
               <button class="button booking-submit" type="submit">Send inquiry <span aria-hidden="true">&rarr;</span></button>
               <p class="booking-note">This form is not connected to the reservations team yet, so submitting it will not send your details.</p>
             </form>
-            <dialog class="booking-confirmation" id="booking-confirmation" aria-labelledby="booking-confirmation-title" aria-describedby="booking-confirmation-message">
-              <h2 id="booking-confirmation-title">Thank you</h2>
-              <p id="booking-confirmation-message">This form isn't connected to our reservations team yet, so your request hasn't been sent. Email us directly and our team will get back to you once they receive it.</p>
-              <a class="button booking-confirmation-email" href="mailto:frontenddev344@gmail.com">Email our team</a>
-              <button class="button booking-confirmation-close" type="button">Close</button>
+            <dialog class="booking-confirmation" id="booking-confirmation" aria-labelledby="booking-confirmation-title">
+              <div class="booking-confirmation-brand" aria-label="Rovaniemi Arctic Retreat">
+                <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+                  <path d="M20 2.5 23.8 16.2 37.5 20l-13.7 3.8L20 37.5l-3.8-13.7L2.5 20l13.7-3.8L20 2.5Z" fill="currentColor"/>
+                  <circle cx="20" cy="20" r="2.2" fill="#17251f"/>
+                </svg>
+                <span class="brand-copy">
+                  <span class="brand-name">Rovaniemi</span>
+                  <span class="brand-caption">Arctic Retreat <span aria-hidden="true">&middot;</span> Lapland</span>
+                </span>
+              </div>
+              <h2 id="booking-confirmation-title">Thank you for your inquiry</h2>
             </dialog>
             <aside class="booking-contact reveal" aria-labelledby="booking-contact-title">
               <h3 id="booking-contact-title">Direct reservations</h3>

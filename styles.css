@@ -494,14 +494,11 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
   box-shadow: 0 20px 70px rgba(0,0,0,.35);
 }
 .booking-confirmation::backdrop { background: rgba(9,15,12,.76); }
-.booking-confirmation h2 { margin: 0; color: #d3bb90; font: 500 34px/1.1 var(--serif); }
-.booking-confirmation p { margin: 18px 0 24px; color: rgba(255,255,255,.78); font-size: 13px; line-height: 1.8; }
-.booking-confirmation-email,
-.booking-confirmation-close { display: block; width: 100%; }
-.booking-confirmation-email { color: var(--forest); background: #d3b16f; }
-.booking-confirmation-email:hover { color: var(--white); background: transparent; border-color: var(--gold); }
-.booking-confirmation-close { margin-top: 10px; color: var(--white); background: transparent; border-color: rgba(255,255,255,.3); cursor: pointer; }
-.booking-confirmation-close:hover { border-color: var(--gold); }
+.booking-confirmation-brand { display: flex; justify-content: center; align-items: center; gap: 11px; margin-bottom: 25px; }
+.booking-confirmation-brand .brand-mark { width: 34px; height: 34px; }
+.booking-confirmation-brand .brand-copy { text-align: left; }
+.booking-confirmation-brand .brand-caption { color: rgba(255,255,255,.72); }
+.booking-confirmation h2 { margin: 0; color: #d3bb90; font: 500 clamp(27px, 6vw, 34px)/1.1 var(--serif); }
 .booking-contact h3 { margin: 0 0 26px; font: 500 30px/1.1 var(--serif); }
 .booking-contact dl { display: grid; gap: 20px; margin: 0; }
 .booking-contact dt { margin-bottom: 7px; color: #d3b16f; font-size: 9px; letter-spacing: .17em; text-transform: uppercase; }

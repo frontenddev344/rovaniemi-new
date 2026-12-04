@@ -35,7 +35,6 @@ navigation.addEventListener("click", (event) => {
 
 const bookingForm = document.querySelector("#booking-form");
 const bookingConfirmation = document.querySelector("#booking-confirmation");
-const bookingConfirmationClose = bookingConfirmation.querySelector(".booking-confirmation-close");
 let bookingConfirmationTimeout;
 
 document.querySelectorAll(".room-choice").forEach((choice) => {
@@ -74,10 +73,9 @@ bookingForm.addEventListener("submit", (event) => {
   if (!bookingForm.reportValidity()) return;
 
   bookingConfirmation.showModal();
-  bookingConfirmationTimeout = window.setTimeout(() => bookingConfirmation.close(), 6000);
+  bookingConfirmationTimeout = window.setTimeout(() => bookingConfirmation.close(), 8000);
 });
 
-bookingConfirmationClose.addEventListener("click", () => bookingConfirmation.close());
 bookingConfirmation.addEventListener("click", (event) => {
   if (event.target === bookingConfirmation) bookingConfirmation.close();
 });
