@@ -38,7 +38,7 @@
             <a href="#experiences">Experiences</a>
           <a href="#location">Location</a>
           <a href="#faq">FAQ</a>
-          <a class="nav-book" href="#accommodation">Book your stay <span aria-hidden="true">&nearr;</span></a>
+          <a class="nav-book" href="#booking">Book your stay <span aria-hidden="true">&nearr;</span></a>
         </nav>
       </div>
     </header>
@@ -100,15 +100,92 @@
           </figure>
         </div>
         <ol class="room-list page-width" aria-label="Accommodation options">
-          <li><span class="room-number">01</span><span>Standard Room</span><span class="room-arrow" aria-hidden="true">&nearr;</span></li>
-          <li><span class="room-number">02</span><span>Superior Room</span><span class="room-arrow" aria-hidden="true">&nearr;</span></li>
-          <li><span class="room-number">03</span><span>Deluxe Suite</span><span class="room-arrow" aria-hidden="true">&nearr;</span></li>
-          <li><span class="room-number">04</span><span>Arctic Suite</span><span class="room-arrow" aria-hidden="true">&nearr;</span></li>
-          <li><span class="room-number">05</span><span>Premium Cabin</span><span class="room-arrow" aria-hidden="true">&nearr;</span></li>
+          <li><a class="room-choice" href="#booking" data-room="Standard Room"><span class="room-number">01</span><span>Standard Room</span><span class="room-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li><a class="room-choice" href="#booking" data-room="Superior Room"><span class="room-number">02</span><span>Superior Room</span><span class="room-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li><a class="room-choice" href="#booking" data-room="Deluxe Suite"><span class="room-number">03</span><span>Deluxe Suite</span><span class="room-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li><a class="room-choice" href="#booking" data-room="Arctic Suite"><span class="room-number">04</span><span>Arctic Suite</span><span class="room-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li><a class="room-choice" href="#booking" data-room="Premium Cabin"><span class="room-number">05</span><span>Premium Cabin</span><span class="room-arrow" aria-hidden="true">&nearr;</span></a></li>
         </ol>
       </section>
 
-      <section class="comfort section-pad" aria-labelledby="comfort-title">
+      <section class="booking section-pad" id="booking" aria-labelledby="booking-title">
+        <div class="booking-inner page-width">
+          <div class="booking-intro reveal">
+            <p class="eyebrow eyebrow-light">Reservations &amp; inquiries</p>
+            <h2 class="section-title" id="booking-title">Plan your <em>stay.</em></h2>
+            <p>Share your preferred dates and room. Our Rovaniemi team will get back to you with availability and details for your Arctic escape.</p>
+          </div>
+          <div class="booking-layout">
+            <form class="booking-form reveal" id="booking-form">
+              <div class="booking-fields">
+                <label class="booking-field">
+                  <span>Full name</span>
+                  <input type="text" name="name" autocomplete="name" placeholder="Your name" required>
+                </label>
+                <label class="booking-field">
+                  <span>Email address</span>
+                  <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+                </label>
+                <label class="booking-field">
+                  <span>Accommodation</span>
+                  <select name="room" required>
+                    <option value="Standard Room">Standard Room</option>
+                    <option value="Superior Room">Superior Room</option>
+                    <option value="Deluxe Suite">Deluxe Suite</option>
+                    <option value="Arctic Suite">Arctic Suite</option>
+                    <option value="Premium Cabin">Premium Cabin</option>
+                    <option value="Not sure yet">Not sure yet</option>
+                  </select>
+                </label>
+                <label class="booking-field">
+                  <span>Guests (1–20)</span>
+                  <input type="number" name="guests" min="1" max="20" value="2" required>
+                </label>
+                <label class="booking-field">
+                  <span>Check-in</span>
+                  <input type="date" name="checkin" required>
+                </label>
+                <label class="booking-field">
+                  <span>Check-out</span>
+                  <input type="date" name="checkout" required>
+                </label>
+                <label class="booking-field booking-field-wide">
+                  <span>Message &amp; preferences</span>
+                  <textarea name="message" rows="4" placeholder="Tell us anything else that would help us plan your stay..."></textarea>
+                </label>
+              </div>
+              <button class="button booking-submit" type="submit">Send inquiry <span aria-hidden="true">&rarr;</span></button>
+              <p class="booking-note">Your email app will open with your inquiry, ready for you to send.</p>
+            </form>
+            <aside class="booking-contact reveal" aria-labelledby="booking-contact-title">
+              <h3 id="booking-contact-title">Direct reservations</h3>
+              <dl>
+                <div><dt>Location</dt><dd>Rovaniemi, Lapland, Finland</dd></div>
+                <div><dt>Email</dt><dd><a href="mailto:frontenddev344@gmail.com">frontenddev344@gmail.com</a></dd></div>
+                <div><dt>Stay options</dt><dd>Rooms, suites &amp; a Premium Cabin</dd></div>
+              </dl>
+              <p>Our team will help you find the right place for your time in the Arctic.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+
+
+      <section class="dining" id="restaurant" aria-labelledby="dining-title">
+        <div class="dining-image">
+          <img src="./assets/images/lodge-aerial-twilight.jpg" alt="A warmly lit lodge surrounded by snowy forest at twilight" loading="lazy">
+        </div>
+        <div class="dining-copy reveal">
+          <p class="eyebrow eyebrow-dark">Restaurant</p>
+          <h2 class="section-title" id="dining-title">A taste of<br>the <em>Arctic.</em></h2>
+          <p class="body-copy">Candlelight, natural wood and the flavours of the north. Our restaurant celebrates Lapland's seasons with honest Nordic cooking, served in the warmth of the fireside.</p>
+          <a class="text-link text-link-dark" href="#location">Find us in Rovaniemi <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <span class="dining-note" aria-hidden="true">Made for lingering</span>
+      </section>
+
+            <section class="comfort section-pad" aria-labelledby="comfort-title">
         <div class="comfort-heading reveal">
           <p class="eyebrow eyebrow-light">Comfort &amp; wellness</p>
           <h2 class="section-title" id="comfort-title">Everything you need<br>to feel <em>at home.</em></h2>
@@ -122,19 +199,6 @@
           <li class="reveal"><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m5 19 2-7h18l2 7v6H5v-6Zm2 0h18m-15 6v2m12-2v2"/><circle cx="10" cy="20" r="1"/><circle cx="22" cy="20" r="1"/></svg></span><span>Parking</span></li>
           <li class="reveal"><span class="amenity-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 26V9l9-4 9 4v17H7Zm5 0v-8h8v8m-8-13h.01m8 0h.01"/></svg></span><span>Reception Services</span></li>
         </ul>
-      </section>
-
-      <section class="dining" id="restaurant" aria-labelledby="dining-title">
-        <div class="dining-image">
-          <img src="./assets/images/lodge-aerial-twilight.jpg" alt="A warmly lit lodge surrounded by snowy forest at twilight" loading="lazy">
-        </div>
-        <div class="dining-copy reveal">
-          <p class="eyebrow eyebrow-dark">Restaurant</p>
-          <h2 class="section-title" id="dining-title">A taste of<br>the <em>Arctic.</em></h2>
-          <p class="body-copy">Candlelight, natural wood and the flavours of the north. Our restaurant celebrates Lapland's seasons with honest Nordic cooking, served in the warmth of the fireside.</p>
-          <a class="text-link text-link-dark" href="#location">Find us in Rovaniemi <span aria-hidden="true">&rarr;</span></a>
-        </div>
-        <span class="dining-note" aria-hidden="true">Made for lingering</span>
       </section>
 
       <section class="experiences section-pad" id="experiences" aria-labelledby="experiences-title">
@@ -213,7 +277,7 @@
           <details class="faq-item reveal"><summary>Is there a sauna?</summary><p>Yes. A traditional Finnish sauna and spaces for wellness and relaxation are part of the stay.</p></details>
           <details class="faq-item reveal"><summary>Is breakfast available?</summary><p>Our restaurant serves guests on site. Breakfast arrangements are confirmed with your reservation.</p></details>
           <details class="faq-item reveal"><summary>When can I see the Northern Lights?</summary><p>The aurora season in Rovaniemi runs roughly from late August to early April. Sightings depend on clear, dark skies and solar activity and can never be guaranteed.</p></details>
-          <details class="faq-item reveal"><summary>How do I make a reservation?</summary><p>Use the Book Now button to view our accommodation, and our reception team will be glad to help.</p></details>
+          <details class="faq-item reveal"><summary>How do I make a reservation?</summary><p>Use the Book your stay section to send your preferred dates and room choice to our reservations team.</p></details>
           <details class="faq-item reveal"><summary>Do you arrange airport transfers?</summary><p>Rovaniemi Airport is a short drive from the city. Please ask reception about transfer options when you book.</p></details>
         </div>
       </section>
@@ -227,7 +291,7 @@
             <span class="brand-copy"><span class="brand-name">Rovaniemi</span><span class="brand-caption">Arctic Retreat <span aria-hidden="true">&middot;</span> Lapland</span></span>
           </a>
           <p>A warm Scandinavian boutique retreat in the heart of Finnish Lapland.</p>
-          <a class="button button-light footer-book" href="#accommodation">Find your stay <span aria-hidden="true">&rarr;</span></a>
+          <a class="button button-light footer-book" href="#booking">Book your stay <span aria-hidden="true">&rarr;</span></a>
         </div>
         <nav class="footer-nav" aria-label="Explore">
           <p class="eyebrow">Explore</p>

@@ -23,6 +23,51 @@ navigation.addEventListener("click", (event) => {
   if (event.target.closest("a")) closeNavigation();
 });
 
+const bookingForm = document.querySelector("#booking-form");
+
+document.querySelectorAll(".room-choice").forEach((choice) => {
+  choice.addEventListener("click", () => {
+    bookingForm.elements.namedItem("room").value = choice.dataset.room;
+  });
+});
+
+const checkinField = bookingForm.elements.namedItem("checkin");
+const checkoutField = bookingForm.elements.namedItem("checkout");
+
+function validateBookingDates() {
+  checkoutField.min = checkinField.value;
+  checkoutField.setCustomValidity(
+    checkinField.value && checkoutField.value && checkoutField.value <= checkinField.value
+      ? "Check-out must be after check-in."
+      : ""
+  );
+}
+
+checkinField.addEventListener("change", validateBookingDates);
+checkoutField.addEventListener("change", validateBookingDates);
+
+bookingForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  validateBookingDates();
+
+  if (!bookingForm.reportValidity()) return;
+
+  const inquiry = new FormData(bookingForm);
+  const message = [
+    `Name: ${inquiry.get("name")}`,
+    `Email: ${inquiry.get("email")}`,
+    `Accommodation: ${inquiry.get("room")}`,
+    `Guests: ${inquiry.get("guests")}`,
+    `Check-in: ${inquiry.get("checkin")}`,
+    `Check-out: ${inquiry.get("checkout")}`,
+    `Message: ${inquiry.get("message") || "None"}`
+  ].join("\n");
+  const subject = encodeURIComponent("Reservation inquiry - Rovaniemi Arctic Retreat");
+  const body = encodeURIComponent(message);
+
+  window.location.href = `mailto:frontenddev344@gmail.com?subject=${subject}&body=${body}`;
+});
+
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeNavigation();
 });
