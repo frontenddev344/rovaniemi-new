@@ -34,6 +34,8 @@ navigation.addEventListener("click", (event) => {
 });
 
 const bookingForm = document.querySelector("#booking-form");
+const bookingStatus = document.querySelector("#booking-status");
+const bookingEmailLink = document.querySelector("#booking-email-link");
 
 document.querySelectorAll(".room-choice").forEach((choice) => {
   choice.addEventListener("click", () => {
@@ -82,8 +84,11 @@ bookingForm.addEventListener("submit", (event) => {
   ].join("\n");
   const subject = encodeURIComponent("Reservation inquiry - Rovaniemi Arctic Retreat");
   const body = encodeURIComponent(message);
+  const draftUrl = `mailto:frontenddev344@gmail.com?subject=${subject}&body=${body}`;
 
-  window.location.href = `mailto:frontenddev344@gmail.com?subject=${subject}&body=${body}`;
+  bookingEmailLink.href = draftUrl;
+  bookingStatus.hidden = false;
+  window.location.href = draftUrl;
 });
 
 document.addEventListener("keydown", (event) => {
