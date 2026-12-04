@@ -156,11 +156,14 @@
                 </label>
               </div>
               <button class="button booking-submit" type="submit">Send inquiry <span aria-hidden="true">&rarr;</span></button>
-              <p class="booking-status" id="booking-status" role="status" aria-live="polite" hidden>
-                Your email app should open a prepared draft. Send it to complete your inquiry. If it doesn't open, <a id="booking-email-link" href="mailto:frontenddev344@gmail.com">open the draft</a>. This site can't confirm delivery.
-              </p>
-              <p class="booking-note">Your email app will open a prepared draft. Send it there to complete your inquiry.</p>
+              <p class="booking-note">This form is not connected to the reservations team yet, so submitting it will not send your details.</p>
             </form>
+            <dialog class="booking-confirmation" id="booking-confirmation" aria-labelledby="booking-confirmation-title" aria-describedby="booking-confirmation-message">
+              <h2 id="booking-confirmation-title">Thank you</h2>
+              <p id="booking-confirmation-message">This form isn't connected to our reservations team yet, so your request hasn't been sent. Email us directly and our team will get back to you once they receive it.</p>
+              <a class="button booking-confirmation-email" href="mailto:frontenddev344@gmail.com">Email our team</a>
+              <button class="button booking-confirmation-close" type="button">Close</button>
+            </dialog>
             <aside class="booking-contact reveal" aria-labelledby="booking-contact-title">
               <h3 id="booking-contact-title">Direct reservations</h3>
               <dl>

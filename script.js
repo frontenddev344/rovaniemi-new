@@ -34,8 +34,9 @@ navigation.addEventListener("click", (event) => {
 });
 
 const bookingForm = document.querySelector("#booking-form");
-const bookingStatus = document.querySelector("#booking-status");
-const bookingEmailLink = document.querySelector("#booking-email-link");
+const bookingConfirmation = document.querySelector("#booking-confirmation");
+const bookingConfirmationClose = bookingConfirmation.querySelector(".booking-confirmation-close");
+let bookingConfirmationTimeout;
 
 document.querySelectorAll(".room-choice").forEach((choice) => {
   choice.addEventListener("click", () => {
@@ -72,24 +73,15 @@ bookingForm.addEventListener("submit", (event) => {
 
   if (!bookingForm.reportValidity()) return;
 
-  const inquiry = new FormData(bookingForm);
-  const message = [
-    `Name: ${inquiry.get("name")}`,
-    `Email: ${inquiry.get("email")}`,
-    `Accommodation: ${inquiry.get("room")}`,
-    `Guests: ${inquiry.get("guests")}`,
-    `Check-in: ${inquiry.get("checkin")}`,
-    `Check-out: ${inquiry.get("checkout")}`,
-    `Message: ${inquiry.get("message") || "None"}`
-  ].join("\n");
-  const subject = encodeURIComponent("Reservation inquiry - Rovaniemi Arctic Retreat");
-  const body = encodeURIComponent(message);
-  const draftUrl = `mailto:frontenddev344@gmail.com?subject=${subject}&body=${body}`;
-
-  bookingEmailLink.href = draftUrl;
-  bookingStatus.hidden = false;
-  window.location.href = draftUrl;
+  bookingConfirmation.showModal();
+  bookingConfirmationTimeout = window.setTimeout(() => bookingConfirmation.close(), 6000);
 });
+
+bookingConfirmationClose.addEventListener("click", () => bookingConfirmation.close());
+bookingConfirmation.addEventListener("click", (event) => {
+  if (event.target === bookingConfirmation) bookingConfirmation.close();
+});
+bookingConfirmation.addEventListener("close", () => window.clearTimeout(bookingConfirmationTimeout));
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeNavigation();
