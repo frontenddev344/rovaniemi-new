@@ -542,14 +542,20 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 
 .faq {
   display: grid;
-  grid-template-columns: .7fr 1.3fr;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
   gap: clamp(55px, 10vw, 140px);
+  padding-inline: max(48px, calc((100vw - 1100px) / 2));
   background: var(--white);
 }
 
-.faq-intro { width: min(1100px, calc(100% - 96px)); margin-left: max(48px, calc((100vw - 1100px) / 2)); }
+.faq-intro,
+.faq-list {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+}
+
 .faq-intro .body-copy { margin-top: 24px; }
-.faq-list { width: min(100% - 48px, 700px); margin-right: max(48px, calc((100vw - 1100px) / 2)); }
 .faq-item { border-top: 1px solid var(--line); }
 .faq-item:last-child { border-bottom: 1px solid var(--line); }
 .faq-item summary {
@@ -602,9 +608,7 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
   .amenity-list li:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.19); }
   .destination { gap: 65px; padding-right: 45px; }
   .location { width: calc(100% - 80px); }
-  .faq { gap: 50px; }
-  .faq-intro { width: auto; margin-left: 40px; }
-  .faq-list { margin-right: 40px; }
+  .faq { gap: 40px; padding-inline: 40px; }
 }
 
 @media (max-width: 760px) {
@@ -687,9 +691,7 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
   .destination-copy { padding: 70px 24px 75px; }
   .location { width: calc(100% - 48px); grid-template-columns: 1fr; gap: 40px; }
   .travel-item { grid-template-columns: .65fr 1.35fr; gap: 17px; }
-  .faq { grid-template-columns: 1fr; gap: 32px; }
-  .faq-intro { width: auto; margin: 0 24px; }
-  .faq-list { width: auto; margin: 0 24px; }
+  .faq { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-inline: 24px; }
   .faq-item summary { font-size: 20px; }
   .footer-main { grid-template-columns: 1fr 1fr; gap: 42px 25px; padding-block: 60px 42px; }
   .footer-brand { grid-column: 1 / -1; }
