@@ -120,15 +120,16 @@
               <div class="booking-fields">
                 <label class="booking-field">
                   <span>Full name</span>
-                  <input type="text" name="name" autocomplete="name" placeholder="Your name" required>
+                  <input type="text" name="name" autocomplete="name" placeholder="Your name" minlength="2" maxlength="100" pattern=".*\S.*" title="Enter a name with at least one non-space character." required>
                 </label>
                 <label class="booking-field">
                   <span>Email address</span>
-                  <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+                  <input type="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
                 </label>
                 <label class="booking-field">
                   <span>Accommodation</span>
                   <select name="room" required>
+                    <option value="" disabled selected>Select an option</option>
                     <option value="Standard Room">Standard Room</option>
                     <option value="Superior Room">Superior Room</option>
                     <option value="Deluxe Suite">Deluxe Suite</option>
@@ -139,7 +140,7 @@
                 </label>
                 <label class="booking-field">
                   <span>Guests (1–20)</span>
-                  <input type="number" name="guests" min="1" max="20" value="2" required>
+                  <input type="number" name="guests" min="1" max="20" step="1" value="2" required>
                 </label>
                 <label class="booking-field">
                   <span>Check-in</span>
@@ -151,7 +152,7 @@
                 </label>
                 <label class="booking-field booking-field-wide">
                   <span>Message &amp; preferences</span>
-                  <textarea name="message" rows="4" placeholder="Tell us anything else that would help us plan your stay..."></textarea>
+                  <textarea name="message" rows="4" maxlength="1000" placeholder="Tell us anything else that would help us plan your stay..."></textarea>
                 </label>
               </div>
               <button class="button booking-submit" type="submit">Send inquiry <span aria-hidden="true">&rarr;</span></button>
@@ -271,14 +272,14 @@
           <p class="body-copy">Planning your time in the north? Here are a few helpful things to know before you arrive.</p>
         </div>
         <div class="faq-list">
-          <details class="faq-item reveal"><summary>Where is the hotel located?</summary><p>We are in Rovaniemi, the capital of Finnish Lapland, on the Arctic Circle in northern Finland.</p></details>
-          <details class="faq-item reveal"><summary>What are the check-in and check-out times?</summary><p>Your check-in and check-out times are confirmed together with your reservation.</p></details>
-          <details class="faq-item reveal"><summary>What types of accommodation do you offer?</summary><p>Guests can choose between Standard and Superior Rooms, Deluxe and Arctic Suites, and a Premium Cabin.</p></details>
-          <details class="faq-item reveal"><summary>Is there a sauna?</summary><p>Yes. A traditional Finnish sauna and spaces for wellness and relaxation are part of the stay.</p></details>
-          <details class="faq-item reveal"><summary>Is breakfast available?</summary><p>Our restaurant serves guests on site. Breakfast arrangements are confirmed with your reservation.</p></details>
-          <details class="faq-item reveal"><summary>When can I see the Northern Lights?</summary><p>The aurora season in Rovaniemi runs roughly from late August to early April. Sightings depend on clear, dark skies and solar activity and can never be guaranteed.</p></details>
-          <details class="faq-item reveal"><summary>How do I make a reservation?</summary><p>Use the Book your stay section to send your preferred dates and room choice to our reservations team.</p></details>
-          <details class="faq-item reveal"><summary>Do you arrange airport transfers?</summary><p>Rovaniemi Airport is a short drive from the city. Please ask reception about transfer options when you book.</p></details>
+          <details class="faq-item reveal" name="retreat-faq"><summary>Where is the hotel located?</summary><p>We are in Rovaniemi, the capital of Finnish Lapland, on the Arctic Circle in northern Finland.</p></details>
+          <details class="faq-item reveal" name="retreat-faq"><summary>What are the check-in and check-out times?</summary><p>Your check-in and check-out times are confirmed together with your reservation.</p></details>
+          <details class="faq-item reveal" name="retreat-faq"><summary>What types of accommodation do you offer?</summary><p>Guests can choose between Standard and Superior Rooms, Deluxe and Arctic Suites, and a Premium Cabin.</p></details>
+          <details class="faq-item reveal" name="retreat-faq"><summary>Is there a sauna?</summary><p>Yes. A traditional Finnish sauna and spaces for wellness and relaxation are part of the stay.</p></details>
+          <details class="faq-item reveal" name="retreat-faq"><summary>Is breakfast available?</summary><p>Our restaurant serves guests on site. Breakfast arrangements are confirmed with your reservation.</p></details>
+          <details class="faq-item reveal" name="retreat-faq"><summary>When can I see the Northern Lights?</summary><p>The aurora season in Rovaniemi runs roughly from late August to early April. Sightings depend on clear, dark skies and solar activity and can never be guaranteed.</p></details>
+          <details class="faq-item reveal" name="retreat-faq"><summary>How do I make a reservation?</summary><p>Use the Book your stay section to send your preferred dates and room choice to our reservations team.</p></details>
+          <details class="faq-item reveal" name="retreat-faq"><summary>Do you arrange airport transfers?</summary><p>Rovaniemi Airport is a short drive from the city. Please ask reception about transfer options when you book.</p></details>
         </div>
       </section>
     </main>
@@ -295,7 +296,12 @@
         </div>
         <nav class="footer-nav" aria-label="Explore">
           <p class="eyebrow">Explore</p>
-          <a href="#about">The retreat</a><a href="#accommodation">Accommodation</a><a href="#experiences">Experiences</a><a href="#restaurant">Restaurant</a><a href="#faq">FAQ</a>
+          <a href="#about">The Retreat</a>
+          <a href="#accommodation">Stay</a>
+          <a href="#restaurant">Dining</a>
+          <a href="#experiences">Experiences</a>
+          <a href="#location">Location</a>
+          <a href="#faq">FAQ</a>
         </nav>
         <div class="footer-visit">
           <p class="eyebrow">Visit</p>

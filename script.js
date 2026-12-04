@@ -2,6 +2,16 @@ const header = document.querySelector("#site-header");
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-nav");
 
+document.querySelectorAll(".brand").forEach((brand) => {
+  brand.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
 function updateHeader() {
   header.classList.toggle("is-scrolled", window.scrollY > 24);
 }
@@ -33,9 +43,14 @@ document.querySelectorAll(".room-choice").forEach((choice) => {
 
 const checkinField = bookingForm.elements.namedItem("checkin");
 const checkoutField = bookingForm.elements.namedItem("checkout");
+const today = new Date();
+today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+const earliestCheckin = today.toISOString().slice(0, 10);
+
+checkinField.min = earliestCheckin;
 
 function validateBookingDates() {
-  checkoutField.min = checkinField.value;
+  checkoutField.min = checkinField.value || earliestCheckin;
   checkoutField.setCustomValidity(
     checkinField.value && checkoutField.value && checkoutField.value <= checkinField.value
       ? "Check-out must be after check-in."
@@ -43,11 +58,14 @@ function validateBookingDates() {
   );
 }
 
+checkinField.addEventListener("input", validateBookingDates);
 checkinField.addEventListener("change", validateBookingDates);
+checkoutField.addEventListener("input", validateBookingDates);
 checkoutField.addEventListener("change", validateBookingDates);
 
 bookingForm.addEventListener("submit", (event) => {
   event.preventDefault();
+  bookingForm.classList.add("was-validated");
   validateBookingDates();
 
   if (!bookingForm.reportValidity()) return;
